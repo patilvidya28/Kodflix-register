@@ -1,42 +1,50 @@
-import React from "react";
-import { getBackdropUrl, getPosterUrl } from "../api/tmdbAPI.js";
-import "../styles/MovieCard.css";
+import React, { useState } from 'react';
+import { getImageUrl, getBackdropUrl } from '../api/api';
+import '../styles/MovieCard.css';
 
-const MovieCard = ({ movie, variant = "backdrop" }) => {
-  const title = movie?.title || movie?.name || "Untitled";
-  const posterPath = movie?.poster_path;
-  const backdropPath = movie?.backdrop_path;
-  const voteAverage = typeof movie?.vote_average === "number" ? movie.vote_average : null;
+const MovieCard = ({ movie, isLarge = false }) => {
+  const [isHovered, setIsHovered] = useState(false);
 
-  const imageUrl =
-    variant === "poster"
-      ? getPosterUrl(posterPath)
-      : getBackdropUrl(backdropPath) || getPosterUrl(posterPath);
+  const title = movie?.title || movie?.name || 'Untitled';
+  const imageUrl = isLarge
+    ? getImageUrl(movie?.poster_path)
+    : getBackdropUrl(movie?.backdrop_path) || getImageUrl(movie?.poster_path);
 
   return (
-    <div className={`movie-card ${variant === "poster" ? "poster" : "backdrop"}`}>
-      <div className="movie-card-image">
-        {imageUrl ? (
-          <img src={imageUrl} alt={title} loading="lazy" />
-        ) : (
-          <div className="movie-card-fallback" aria-label={title}>
-            <span className="movie-card-fallback-title">{title}</span>
-          </div>
-        )}
+    <div
+      className={`movie-card ${isLarge ? 'large' : ''} ${isHovered ? 'hovered' : ''}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <img
+        src={imageUrl}
+        alt={title}
+        loading="lazy"
+      />
+      
+      {isHovered && (
         <div className="movie-card-overlay">
-          <div className="movie-info">
-            <h3 className="movie-title">{title}</h3>
-            {voteAverage != null && (
-              <div className="movie-rating">
-                <span className="rating">{voteAverage.toFixed(1)}</span>
-              </div>
+          <div className="movie-card-info">
+            <h3>{title}</h3>
+            {movie.vote_average > 0 && (
+              <span className="movie-rating">
+                {movie.vote_average.toFixed(1)} ⭐
+              </span>
             )}
-            <button className="play-button" type="button">
-              Play
-            </button>
+            <div className="movie-card-buttons">
+              <button className="card-btn play">
+                <span>▶</span>
+              </button>
+              <button className="card-btn add">
+                <span>+</span>
+              </button>
+              <button className="card-btn like">
+                <span>👍</span>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

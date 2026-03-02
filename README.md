@@ -1,325 +1,153 @@
-# 🎬 KODFLIX - Netflix Clone with React & TMDB API
+# KODFLIX - Netflix Clone
 
-A modern, fully-responsive Netflix-like streaming platform frontend built with React, Vite, and The Movie Database (TMDB) API.
+A full-stack Netflix-style streaming application with secure authentication and TMDB API integration.
 
-## 📋 Project Overview
+## Features
 
-KODFLIX is a feature-rich movie streaming application that replicates Netflix's landing page design and user experience. It displays movies from TMDB API with:
+- **Authentication**: JWT-based auth with HTTP-only cookies
+- **Secure Backend**: Node.js + Express with MySQL database
+- **Movie Data**: TMDB API integration (proxied through backend)
+- **Netflix-Style UI**: Hero banner, horizontal scrolling movie rows
+- **Responsive Design**: Mobile-first approach
+- **My List**: Save movies to your personal list
 
-- **Dynamic Hero Section**: Featured movie with backdrop image, title, description, and rating
-- **Movie Carousels**: Horizontal scrollable rows for different categories:
-  - 🔥 Trending Movies
-  - ⭐ Popular Movies
-  - 🏆 Top Rated Movies
-  - 🎬 Coming Soon
-- **Search Functionality**: Real-time movie search
-- **Interactive UI**: Hover effects, smooth scrolling animations
-- **Responsive Design**: Fully optimized for desktop, tablet, and mobile devices
-- **Modern Styling**: Dark theme matching Netflix's aesthetic
+## Tech Stack
 
-## 🛠️ Technologies Used
+### Frontend
+- React + Vite
+- React Router DOM
+- CSS3 with Netflix-style theming
 
-- **React 18**: UI library for building components
-- **Vite**: Lightning-fast build tool and dev server
-- **Fetch API**: For TMDB API requests
-- **CSS3**: Modern styling with animations and transitions
-- **TMDB API**: The Movie Database for real movie data
+### Backend
+- Node.js + Express
+- MySQL (Aiven compatible)
+- JWT Authentication
+- bcrypt password hashing
+- TMDB API proxy
 
-## 📦 Project Structure
+## Project Structure
 
 ```
 KODFLIX/
+├── backend/              # Express server
+│   ├── config/          # Database config
+│   ├── middleware/      # Auth middleware
+│   ├── routes/          # API routes
+│   ├── server.js        # Entry point
+│   └── .env            # Environment variables
 ├── src/
-│   ├── api/
-│   │   └── tmdbAPI.js          # TMDB API helper functions
-│   ├── components/
-│   │   ├── Header.jsx          # Navigation bar with search
-│   │   ├── HeroSection.jsx      # Featured movie section
-│   │   ├── MovieCard.jsx        # Individual movie card
-│   │   └── MovieRow.jsx         # Horizontal movie carousel
-│   ├── styles/
-│   │   ├── App.css              # Main app styles
-│   │   ├── Header.css           # Header navigation styles
-│   │   ├── HeroSection.css       # Hero section styles
-│   │   ├── MovieCard.css        # Movie card styles
-│   │   └── MovieRow.css         # Movie row carousel styles
-│   ├── App.jsx                  # Main App component
-│   ├── main.jsx                 # React entry point
-│   └── index.css                # Global styles
-├── index.html                   # HTML template
-├── vite.config.js               # Vite configuration
-├── package.json                 # Dependencies and scripts
-└── README.md                    # This file
+│   ├── api/            # API service
+│   ├── components/     # React components
+│   ├── context/        # Auth context
+│   ├── pages/          # Page components
+│   └── styles/         # CSS files
+└── .env               # Frontend env
 ```
 
-## 🚀 Getting Started
+## Setup Instructions
 
-### Prerequisites
+### 1. Database Setup (Aiven)
 
-- Node.js (v14 or higher)
-- npm (v6 or higher)
+1. Create a MySQL database on Aiven
+2. Get connection details (host, user, password, database name)
+3. Update `backend/.env` with your credentials
 
-### Installation
-
-1. **Navigate to the project directory:**
-   ```bash
-   cd KODFLIX
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-### Running the Application
-
-#### Development Mode
-
-Start the development server with hot module replacement:
+### 2. Backend Setup
 
 ```bash
+cd backend
+npm install
+
+# Update .env file with your credentials
+cp .env.example .env
+# Edit .env with your database and JWT secret
+
+# Start development server
 npm run dev
 ```
 
-The app will be available at: **http://localhost:5174/**
-
-#### Production Build
-
-Build the app for production:
+### 3. Frontend Setup
 
 ```bash
-npm run build
+# In root directory
+npm install
+
+# Update .env file
+cp .env.example .env
+# Edit VITE_API_URL to point to your backend
+
+# Start development server
+npm run dev
 ```
 
-Preview the production build:
+### 4. Environment Variables
 
-```bash
-npm run preview
+#### Backend (.env)
+```
+DB_HOST=your-aiven-host
+DB_USER=your-aiven-user
+DB_PASSWORD=your-aiven-password
+DB_NAME=your-database-name
+JWT_SECRET=your-super-secret-key
+TMDB_KEY=0e3c3ab35b702f5254626f863b3ec713
+PORT=5000
+FRONTEND_URL=http://localhost:5173
 ```
 
-## 🎯 Key Features
-
-### 1. **Dynamic Movie Data**
-- Fetches real-time movie data from TMDB API
-- Multiple categories including trending, popular, top-rated, and upcoming movies
-- High-quality poster and backdrop images
-
-### 2. **Header Navigation**
-- Sticky header that changes appearance on scroll
-- Search functionality with real-time results
-- Navigation links to different sections
-- KODFLIX logo with Netflix-inspired branding
-
-### 3. **Hero Section**
-- Large featured movie display
-- Background image from the featured movie
-- Movie title, description, and rating
-- Play and More Info buttons
-- Smooth animations and overlays
-
-### 4. **Movie Carousels**
-- Smooth horizontal scrolling with arrow buttons
-- Lazy loading images
-- Responsive grid layout
-- Category titles with icons
-
-### 5. **Movie Cards**
-- Movie poster images
-- Hover effects with overlay information
-- Rating display with star icons
-- Play button on hover
-- Movie title and metadata
-
-### 6. **Search Functionality**
-- Real-time movie search as you type
-- Displays search results in a dedicated row
-- Easy navigation between home and search results
-
-### 7. **Responsive Design**
-- Works perfectly on all screen sizes
-- Desktop (1024px and above)
-- Tablet (768px - 1023px)
-- Mobile (below 768px)
-- Touch-friendly interface
-
-## 📱 Responsive Breakpoints
-
-- **Desktop**: 1024px and above - Full layout with all features
-- **Tablet**: 768px - 1023px - Optimized for medium screens
-- **Mobile**: Below 768px - Compact layout with vertical stacking where needed
-
-## 🎨 Design Features
-
-- **Color Scheme**: Dark theme with Netflix red accents (#E50914)
-- **Typography**: Clean, modern sans-serif fonts
-- **Animations**: Smooth transitions and scale effects
-- **Hover States**: Interactive feedback on all interactive elements
-- **Loading States**: Spinner animation while fetching data
-
-## 🔌 API Integration
-
-### TMDB API Configuration
-
-The app uses the following TMDB API endpoints:
-
-- **Trending Movies**: `/trending/movie/week`
-- **Popular Movies**: `/movie/popular`
-- **Top Rated Movies**: `/movie/top_rated`
-- **Upcoming Movies**: `/movie/upcoming`
-- **Search**: `/search/movie`
-
-### API Key
-
-API Key: `0e3c3ab35b702f5254626f863b3` (Already configured in `src/api/tmdbAPI.js`)
-
-### Image URLs
-
-- **Base URL**: `https://image.tmdb.org/t/p/w500`
-- All poster and backdrop images are fetched from TMDB's CDN
-
-## 📊 Component Hierarchy
-
+#### Frontend (.env)
 ```
-App (Main Component)
-├── Header
-│   ├── Logo
-│   ├── Navigation Links
-│   └── Search Form
-├── HeroSection
-│   ├── Background Image
-│   ├── Title
-│   ├── Description
-│   ├── Rating
-│   └── Buttons (Play, More Info)
-├── Main Content
-│   ├── MovieRow (Trending)
-│   │   └── MovieCard (Multiple)
-│   ├── MovieRow (Popular)
-│   │   └── MovieCard (Multiple)
-│   ├── MovieRow (Top Rated)
-│   │   └── MovieCard (Multiple)
-│   ├── MovieRow (Coming Soon)
-│   │   └── MovieCard (Multiple)
-│   └── MovieRow (Search Results - Conditional)
-└── Footer
+VITE_API_URL=http://localhost:5000/api
 ```
 
-## 🔍 Testing the Application
+## Deployment
 
-### Data Fetching Verification
+### Backend (Vercel)
 
-1. Open DevTools (F12)
-2. Go to Network tab
-3. Search for API calls to `api.themoviedb.org`
-4. Verify responses contain movie data
+1. Push backend folder to GitHub
+2. Connect to Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy
 
-### Visual Verification Against Netflix
+### Frontend (Vercel)
 
-1. **Header**: Compare navigation and search functionality
-2. **Hero Section**: Check featured movie display and overlay effects
-3. **Movie Rows**: Verify carousel scrolling and movie card layout
-4. **Movie Cards**: Check hover effects and information display
-5. **Responsive Design**: Test on different screen sizes
+1. Push frontend to GitHub
+2. Connect to Vercel
+3. Set build command: `npm run build`
+4. Set output directory: `dist`
+5. Add environment variable: `VITE_API_URL` pointing to deployed backend
+6. Deploy
 
-### Performance Testing
+## API Endpoints
 
-1. Check that all images load from TMDB
-2. Verify smooth scrolling in carousels
-3. Test search functionality responsiveness
-4. Check for any console errors
+### Auth
+- `POST /api/auth/signup` - Register new user
+- `POST /api/auth/login` - Login user
+- `POST /api/auth/logout` - Logout user
+- `GET /api/auth/me` - Get current user
 
-## 🐛 Troubleshooting
+### Movies (Protected)
+- `GET /api/movies/trending` - Trending movies
+- `GET /api/movies/popular` - Popular movies
+- `GET /api/movies/top-rated` - Top rated movies
+- `GET /api/movies/upcoming` - Upcoming movies
+- `GET /api/movies/genre/:genreId` - Movies by genre
+- `GET /api/movies/tv-trending` - Trending TV shows
+- `GET /api/movies/search?query=` - Search movies
+- `GET /api/movies/details/:movieId` - Movie details
 
-### App Not Loading
+### My List (Protected)
+- `GET /api/movies/my-list` - Get user's list
+- `POST /api/movies/my-list` - Add to list
+- `DELETE /api/movies/my-list/:movieId` - Remove from list
 
-1. Check if the dev server is running: `npm run dev`
-2. Verify Node.js and npm are installed correctly
-3. Clear node_modules and reinstall: `rm -rf node_modules && npm install`
+## Security Features
 
-### No Movies Displaying
+- HTTP-only cookies for JWT storage
+- bcrypt password hashing
+- CORS configuration
+- Protected routes middleware
+- Environment variable protection
 
-1. Check API key in `src/api/tmdbAPI.js`
-2. Open DevTools Network tab and check API responses
-3. Verify internet connection
-4. Check TMDB API status
+## License
 
-### Images Not Loading
-
-1. Verify TMDB API is returning poster paths
-2. Check image URLs in Network tab
-3. Ensure image base URL is correct: `https://image.tmdb.org/t/p/w500`
-
-### Styling Issues
-
-1. Clear browser cache
-2. Hard refresh the page (Ctrl+Shift+R on Windows/Linux, Cmd+Shift+R on Mac)
-3. Check CSS files in `src/styles/` folder
-
-## 🎬 Netflix Comparison
-
-### Features Matching Netflix Design
-
-✅ Dark theme with vibrant accent colors
-✅ Hero section with featured content
-✅ Horizontal scrollable movie carousels
-✅ Hover effects on movie cards
-✅ Search functionality
-✅ Movie information display (title, rating, year)
-✅ Responsive layout
-✅ Navigation header
-✅ Smooth animations and transitions
-
-## 📝 Code Examples
-
-### Fetching Movies
-
-```javascript
-const trendingMovies = await getTrendingMovies();
-// Returns array of movie objects with title, poster_path, vote_average, etc.
-```
-
-### Using Movie Data
-
-```jsx
-<MovieRow title="🔥 Trending Now" movies={trendingMovies} />
-```
-
-### Handling Search
-
-```javascript
-const handleSearch = async (query) => {
-  const results = await searchMovies(query);
-  setSearchResults(results);
-};
-```
-
-## 🚀 Future Enhancements
-
-- Movie detail pages with full information
-- User ratings and reviews
-- Watchlist functionality
-- Watch history
-- User authentication
-- My List feature
-- Movie filtering and sorting
-- Genre-based browsing
-- Dark/Light theme toggle
-- Internationalization (i18n)
-
-## 📄 License
-
-This project is created for educational purposes.
-
-## 🤝 Contributing
-
-Feel free to fork and submit pull requests for any improvements!
-
-## 📞 Support
-
-For issues or questions, please check the troubleshooting section or review the component code.
-
-## 🎉 Enjoy Your KODFLIX Experience!
-
-Stream movies beautifully with KODFLIX - Your personal Netflix clone! 🎬🍿
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+MIT

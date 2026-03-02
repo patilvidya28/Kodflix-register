@@ -5,80 +5,38 @@
 }
 
 body {
-  background-color: #0b0b0b;
-  color: rgba(255, 255, 255, 0.92);
-  overflow-x: hidden;
+  font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #141414;
+  color: #fff;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.app {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #0b0b0b;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.loading-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background-color: #0b0b0b;
-  color: rgba(255, 255, 255, 0.92);
+button {
+  font-family: inherit;
 }
 
-.spinner {
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top: 4px solid #e50914;
-  border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  animation: spin 1s linear infinite;
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+::-webkit-scrollbar-track {
+  background: #141414;
 }
 
-.loading-container p {
-  margin-top: 20px;
-  font-size: 18px;
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
 }
 
-.main-content {
-  position: relative;
-  z-index: 2;
-  margin-top: -120px;
-  padding: 0 0 40px 0;
-}
-
-.footer {
-  background-color: #000000;
-  text-align: center;
-  padding: 40px 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  margin-top: 60px;
-}
-
-.footer p {
-  margin: 8px 0;
-  font-size: 14px;
-  color: #808080;
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
-  .main-content {
-    margin-top: -80px;
-  }
-}
-
-@media (max-width: 480px) {
-  .main-content {
-    margin-top: -60px;
-  }
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
